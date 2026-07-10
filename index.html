@@ -5,167 +5,174 @@
 <title>Operation Stranded — Innovation Roadblock</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Staatliches&family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0B1420;
-    --bg-panel:#0F1D2C;
-    --cream:#EDE3CF;
-    --cream-dim:#D9CBA8;
-    --ink:#1B2430;
-    --brass:#C68A3E;
-    --brass-light:#E8B863;
-    --teal:#4FA898;
-    --rust:#B5453A;
-    --line: rgba(198,138,62,0.35);
+    --blue:#00274C;
+    --blue-mid:#0B3D6B;
+    --blue-pale:#EAF1F8;
+    --maize:#FFCB05;
+    --maize-dark:#E8B900;
+    --bg:#F5F7FA;
+    --surface:#FFFFFF;
+    --text:#152436;
+    --text-muted:#5B6B7A;
+    --border:#E1E6EC;
+    --success:#1B7A43;
+    --success-bg:#E7F5EC;
+    --danger:#C4342A;
+    --danger-bg:#FBEAE8;
+    --shadow: 0 1px 2px rgba(10,30,60,0.06), 0 4px 14px rgba(10,30,60,0.06);
   }
   *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--cream);font-family:'Special Elite',monospace;min-height:100%;}
-  body{background:
-      radial-gradient(circle at 20% 10%, rgba(79,168,152,0.06), transparent 40%),
-      radial-gradient(circle at 80% 90%, rgba(198,138,62,0.08), transparent 45%),
-      var(--bg);
-  }
-  .wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px;}
-  h1,h2,h3{font-family:'Staatliches',sans-serif;letter-spacing:0.04em;margin:0;}
-  .stencil{font-family:'Staatliches',sans-serif;}
-  .mono{font-family:'Courier Prime',monospace;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100%;}
+  .wrap{max-width:920px;margin:0 auto;padding:28px 20px 90px;}
+  h1,h2,h3{font-family:'Inter',sans-serif;font-weight:800;margin:0;color:var(--blue);}
+  .mono{font-variant-numeric:tabular-nums;}
 
   header.masthead{
-    text-align:center;border-bottom:2px solid var(--line);padding-bottom:18px;margin-bottom:22px;
+    background:linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
+    border-radius:14px;padding:26px 28px;margin-bottom:22px;color:#fff;box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+  }
+  header.masthead::after{
+    content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,203,5,0.25), transparent 70%);
   }
   header.masthead .tag{
-    font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:0.25em;color:var(--teal);
-    text-transform:uppercase;margin-bottom:6px;
+    font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--maize);font-weight:700;margin-bottom:6px;
   }
-  header.masthead h1{font-size:44px;color:var(--brass-light);text-shadow:0 0 18px rgba(198,138,62,0.35);}
-  header.masthead .sub{font-size:13px;color:var(--cream-dim);margin-top:6px;}
+  header.masthead h1{font-size:32px;color:#fff;letter-spacing:-0.01em;}
+  header.masthead .sub{font-size:13.5px;color:#C9DCEF;margin-top:8px;max-width:640px;line-height:1.5;}
 
-  .stepper{display:flex;justify-content:center;gap:6px;margin-bottom:26px;flex-wrap:wrap;}
+  .stepper{display:flex;justify-content:center;gap:8px;margin-bottom:24px;flex-wrap:wrap;}
   .step{
-    font-family:'Courier Prime',monospace;font-size:11px;padding:6px 12px;border:1px solid var(--line);
-    border-radius:2px;color:var(--cream-dim);letter-spacing:0.08em;
+    font-size:11.5px;font-weight:600;padding:7px 13px;border:1.5px solid var(--border);background:var(--surface);
+    border-radius:20px;color:var(--text-muted);letter-spacing:0.02em;
   }
-  .step.active{border-color:var(--teal);color:var(--teal);}
-  .step.done{border-color:var(--brass);color:var(--brass-light);}
+  .step.active{border-color:var(--blue);color:var(--blue);background:var(--blue-pale);}
+  .step.done{border-color:var(--maize-dark);color:var(--blue);background:#FFF7DA;}
 
   .panel{
-    background:var(--bg-panel);border:1px solid var(--line);border-radius:4px;padding:24px;margin-bottom:18px;
-    box-shadow:inset 0 0 40px rgba(0,0,0,0.35);
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:26px;margin-bottom:18px;
+    box-shadow:var(--shadow);
   }
-  .panel h2{font-size:26px;color:var(--brass-light);margin-bottom:10px;}
-  .panel p{line-height:1.6;color:var(--cream-dim);font-size:14.5px;}
+  .panel h2{font-size:23px;margin-bottom:10px;}
+  .panel p{line-height:1.6;color:var(--text-muted);font-size:14.5px;}
 
   button{
-    font-family:'Courier Prime',monospace;font-weight:700;background:var(--brass);color:var(--ink);
-    border:none;padding:11px 18px;border-radius:2px;cursor:pointer;letter-spacing:0.04em;font-size:13px;
-    transition:transform .08s ease, background .15s ease;
+    font-family:'Inter',sans-serif;font-weight:700;background:var(--maize);color:var(--blue);
+    border:none;padding:11px 20px;border-radius:8px;cursor:pointer;letter-spacing:0.01em;font-size:13.5px;
+    transition:transform .08s ease, background .15s ease, box-shadow .15s ease;
+    box-shadow:0 1px 2px rgba(0,0,0,0.08);
   }
-  button:hover{background:var(--brass-light);}
+  button:hover{background:var(--maize-dark);}
   button:active{transform:scale(0.97);}
-  button.secondary{background:transparent;border:1px solid var(--brass);color:var(--brass-light);}
-  button.secondary:hover{background:rgba(198,138,62,0.15);}
-  button.danger{background:var(--rust);color:var(--cream);}
-  button.danger:hover{background:#c95647;}
-  button.teal{background:var(--teal);color:var(--ink);}
-  button.teal:hover{background:#63c1af;}
-  button:disabled{opacity:0.35;cursor:not-allowed;}
+  button.secondary{background:#fff;border:1.5px solid var(--blue);color:var(--blue);box-shadow:none;}
+  button.secondary:hover{background:var(--blue-pale);}
+  button.danger{background:var(--danger);color:#fff;}
+  button.danger:hover{background:#a82b22;}
+  button.teal{background:var(--blue);color:#fff;}
+  button.teal:hover{background:var(--blue-mid);}
+  button:disabled{opacity:0.4;cursor:not-allowed;}
 
   .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
   .center{text-align:center;}
 
   /* Setup */
   .count-select{display:flex;gap:10px;justify-content:center;margin:18px 0;}
-  .count-btn{width:56px;height:56px;border-radius:50%;font-size:20px;}
-  .count-btn.selected{background:var(--teal);}
+  .count-btn{width:56px;height:56px;border-radius:50%;font-size:20px;background:#fff;border:2px solid var(--border);color:var(--blue);box-shadow:none;}
+  .count-btn.selected{background:var(--blue);color:#fff;border-color:var(--blue);}
 
   /* Role cards */
   .roles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
   .role-card{
-    background:var(--cream);color:var(--ink);border-radius:4px;padding:16px;border:1px solid var(--brass);
-    position:relative;
+    background:var(--blue-pale);color:var(--text);border-radius:12px;padding:16px;border:1px solid #CFE0F0;
   }
-  .role-card h3{font-size:19px;color:var(--ink);margin-bottom:4px;}
-  .role-card .role-icon{font-size:22px;}
-  .role-card .label{font-family:'Courier Prime',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:#7a5b28;margin-top:10px;}
-  .role-card p{color:var(--ink);font-size:13px;line-height:1.5;margin:4px 0 0;}
-  .role-card .strategies{margin-top:10px;padding-top:8px;border-top:1px dashed #b8935a;}
-  .strat-tag{display:inline-block;font-family:'Courier Prime',monospace;font-size:10px;padding:2px 6px;border-radius:2px;margin:2px 4px 0 0;}
-  .strat-tag.technical{background:#264653;color:#a9dcd2;}
-  .strat-tag.adaptive{background:#5c3a21;color:#f0c88f;}
+  .role-card h3{font-size:17px;color:var(--blue);margin-bottom:4px;}
+  .role-card .role-icon{font-size:20px;}
+  .role-card .label{font-size:10.5px;text-transform:uppercase;letter-spacing:0.1em;color:var(--blue-mid);margin-top:10px;font-weight:700;}
+  .role-card p{color:var(--text);font-size:13px;line-height:1.5;margin:4px 0 0;}
+  .role-card .strategies{margin-top:10px;padding-top:8px;border-top:1px dashed #B9D2E8;}
+  .strat-tag{display:inline-block;font-size:10.5px;padding:3px 8px;border-radius:20px;margin:2px 4px 0 0;font-weight:600;}
+  .strat-tag.technical{background:#DCEBFA;color:var(--blue);}
+  .strat-tag.adaptive{background:#FFF3C4;color:#7A5B00;}
 
-  /* Ranking */
+  /* Ranking - drag and drop */
   .rank-list{list-style:none;margin:0;padding:0;}
   .rank-item{
-    display:flex;align-items:center;gap:12px;background:var(--cream);color:var(--ink);
-    border-radius:3px;padding:10px 14px;margin-bottom:6px;border:1px solid var(--brass);
+    display:flex;align-items:center;gap:12px;background:#fff;color:var(--text);
+    border-radius:10px;padding:10px 14px;margin-bottom:6px;border:1px solid var(--border);
+    cursor:grab;transition:box-shadow .15s ease, opacity .15s ease, border-color .15s ease;
   }
+  .rank-item.dragging{opacity:0.4;}
+  .rank-item.drag-over{border-color:var(--maize-dark);box-shadow:0 0 0 2px rgba(255,203,5,0.4);}
+  .drag-handle{color:var(--text-muted);font-size:16px;cursor:grab;user-select:none;}
   .rank-badge{
-    font-family:'Staatliches',sans-serif;font-size:20px;color:var(--brass);width:28px;text-align:center;
+    font-weight:800;font-size:16px;color:var(--blue);width:24px;text-align:center;
   }
   .rank-name{flex:1;font-size:14px;}
-  .rank-arrows button{padding:4px 9px;font-size:12px;}
-  .rank-diff{font-family:'Courier Prime',monospace;font-size:11px;color:#7a5b28;min-width:60px;text-align:right;}
-  .rank-diff.good{color:#2f7a52;}
-  .rank-diff.bad{color:var(--rust);}
+  .rank-arrows button{padding:4px 9px;font-size:12px;background:#fff;border:1px solid var(--border);color:var(--blue);box-shadow:none;}
+  .rank-diff{font-size:11px;color:var(--text-muted);min-width:70px;text-align:right;font-weight:600;}
+  .rank-diff.good{color:var(--success);}
+  .rank-diff.bad{color:var(--danger);}
 
   /* Gauge */
   .gauge-wrap{display:flex;flex-direction:column;align-items:center;margin:8px 0 20px;}
   .gauge{width:220px;height:130px;position:relative;}
   .gauge svg{width:100%;height:100%;overflow:visible;}
   .gauge .needle{transform-origin:110px 110px;transition:transform .5s cubic-bezier(.4,1.4,.6,1);}
-  .gauge-label{font-family:'Courier Prime',monospace;font-size:12px;letter-spacing:0.15em;color:var(--teal);margin-top:6px;text-transform:uppercase;}
-  .gauge-value{font-family:'Staatliches',sans-serif;font-size:30px;color:var(--brass-light);}
+  .gauge-label{font-size:12px;letter-spacing:0.12em;color:var(--blue-mid);margin-top:6px;text-transform:uppercase;font-weight:700;}
+  .gauge-value{font-size:28px;font-weight:800;color:var(--blue);}
 
   /* Roadblock card */
-  .card-deckcount{font-family:'Courier Prime',monospace;color:var(--cream-dim);font-size:12px;text-align:center;margin-bottom:12px;}
+  .card-deckcount{color:var(--text-muted);font-size:12.5px;text-align:center;margin-bottom:12px;font-weight:600;}
   .punchcard{
-    background:var(--cream);color:var(--ink);border-radius:3px;padding:26px;position:relative;
-    border:1px solid var(--brass);margin-bottom:16px;
+    background:var(--blue-pale);color:var(--text);border-radius:12px;padding:26px;position:relative;
+    border:1px solid #CFE0F0;margin-bottom:16px;
   }
-  .punchcard::before{
-    content:'';position:absolute;top:10px;left:10px;right:10px;bottom:10px;
-    border:1px dashed #b8935a;pointer-events:none;
-  }
-  .punchcard .scenario{font-size:17px;line-height:1.5;text-align:center;padding:10px 6px;}
+  .punchcard .scenario{font-size:17px;line-height:1.5;text-align:center;padding:10px 6px;font-weight:600;color:var(--blue);}
   .category-result{
-    text-align:center;font-family:'Staatliches',sans-serif;font-size:22px;letter-spacing:0.05em;margin-top:8px;
+    text-align:center;font-weight:800;font-size:19px;letter-spacing:0.02em;margin-top:8px;
   }
-  .category-result.technical{color:#264653;}
-  .category-result.adaptive{color:#5c3a21;}
+  .category-result.technical{color:var(--blue);}
+  .category-result.adaptive{color:#7A5B00;}
 
   .feedback{
-    text-align:center;font-family:'Courier Prime',monospace;font-size:13px;padding:10px;border-radius:3px;margin-top:10px;
+    text-align:center;font-size:13.5px;padding:11px;border-radius:10px;margin-top:10px;font-weight:600;
   }
-  .feedback.correct{background:rgba(79,168,152,0.15);color:var(--teal);border:1px solid var(--teal);}
-  .feedback.incorrect{background:rgba(181,69,58,0.15);color:#e07868;border:1px solid var(--rust);}
+  .feedback.correct{background:var(--success-bg);color:var(--success);border:1px solid #BEE3CC;}
+  .feedback.incorrect{background:var(--danger-bg);color:var(--danger);border:1px solid #F2C6C1;}
 
   .strategy-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
   .strategy-btn{
-    background:var(--cream);color:var(--ink);border:1px solid var(--brass);border-radius:3px;padding:9px 12px;
-    font-family:'Courier Prime',monospace;font-size:12px;cursor:pointer;text-align:left;
+    background:#fff;color:var(--text);border:1.5px solid var(--border);border-radius:10px;padding:9px 12px;
+    font-size:12.5px;cursor:pointer;text-align:left;font-weight:600;box-shadow:none;
   }
-  .strategy-btn:hover{background:var(--brass-light);}
-  .strategy-btn .tag{display:block;font-size:9px;text-transform:uppercase;letter-spacing:0.08em;margin-top:3px;color:#7a5b28;}
+  .strategy-btn:hover{border-color:var(--maize-dark);background:#FFFBEA;}
+  .strategy-btn .tag{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:0.06em;margin-top:3px;color:var(--text-muted);font-weight:700;}
 
-  .powers{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);}
-  .powers .power-label{font-family:'Courier Prime',monospace;font-size:11px;color:var(--cream-dim);margin-bottom:6px;letter-spacing:0.05em;text-transform:uppercase;}
+  .powers{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);}
+  .powers .power-label{font-size:11.5px;color:var(--text-muted);margin-bottom:6px;letter-spacing:0.03em;text-transform:uppercase;font-weight:700;}
 
   .debrief-q{
-    background:var(--cream);color:var(--ink);border-radius:3px;padding:16px 18px;margin-bottom:12px;border:1px solid var(--brass);
+    background:var(--blue-pale);color:var(--text);border-radius:10px;padding:16px 18px;margin-bottom:12px;border:1px solid #CFE0F0;
     font-size:14px;line-height:1.5;
   }
-  .debrief-q b{color:#5c3a21;}
+  .debrief-q b{color:var(--blue);}
 
   .end-banner{text-align:center;padding:30px 10px;}
-  .end-banner h2{font-size:38px;}
-  .end-banner.win h2{color:var(--teal);}
-  .end-banner.lose h2{color:var(--rust);}
+  .end-banner h2{font-size:32px;}
+  .end-banner.win h2{color:var(--success);}
+  .end-banner.lose h2{color:var(--danger);}
 
-  .hint{font-family:'Courier Prime',monospace;font-size:11.5px;color:var(--cream-dim);margin-top:6px;}
-  .divider{border:none;border-top:1px dashed var(--line);margin:18px 0;}
+  .hint{font-size:12px;color:var(--text-muted);margin-top:6px;}
+  .divider{border:none;border-top:1px dashed var(--border);margin:18px 0;}
   .flex-between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
-  a.linklike{color:var(--teal);text-decoration:underline;cursor:pointer;background:none;border:none;font-family:'Courier Prime',monospace;font-size:12px;padding:0;}
+
+  .autodraw-bar-track{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:12px;}
+  .autodraw-bar{height:100%;background:var(--maize);width:100%;transition:width 2s linear;}
+  .autodraw-note{font-size:11px;color:var(--text-muted);text-align:center;margin-top:5px;font-weight:600;}
 </style>
 </head>
 <body>
@@ -275,7 +282,7 @@ function shuffle(arr){
 }
 
 let state = {
-  phase: "setup", // setup, roles, missionprep, game, end, debrief
+  phase: "setup",
   playerCount: 4,
   maxMomentum: 8,
   momentum: 8,
@@ -284,15 +291,37 @@ let state = {
   peeked:false,
   guess: null,
   resolved:false,
-  result:null, // correct/incorrect
+  result:null,
   selectedRoleId:null,
   commsUsed:false,
   engineerUsed:false,
+  doublePlayUsedThisRound:false,
   rounds:0,
   outcome:null,
   ranking: ITEMS.map((it,i)=>i),
   rankingLocked:false,
 };
+
+let autoDrawTimeout = null;
+let dragSrcIndex = null;
+
+function clearAutoDraw(){
+  if(autoDrawTimeout){ clearTimeout(autoDrawTimeout); autoDrawTimeout = null; }
+}
+
+function maybeScheduleAutoDraw(){
+  clearAutoDraw();
+  const waitingToDraw = state.phase==="game" && state.deck.length>0 && (!state.currentCard || state.resolved) && state.result!=="retry";
+  if(waitingToDraw){
+    autoDrawTimeout = setTimeout(()=>{ drawCard(); }, 2000);
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
+        const bar = document.getElementById("autodrawBar");
+        if(bar) bar.style.width = "0%";
+      });
+    });
+  }
+}
 
 function setPlayerCount(n){
   state.playerCount = n;
@@ -307,6 +336,37 @@ function goPhase(p){
   }
   state.phase = p;
   render();
+}
+
+/* Drag and drop ranking */
+function handleDragStart(e, idx){
+  if(state.rankingLocked){ e.preventDefault(); return; }
+  dragSrcIndex = idx;
+  e.dataTransfer.effectAllowed = "move";
+  try{ e.dataTransfer.setData("text/plain", String(idx)); }catch(err){}
+}
+function handleDragOver(e, idx){
+  e.preventDefault();
+  e.dataTransfer.dropEffect = "move";
+  const el = e.currentTarget;
+  el.classList.add("drag-over");
+}
+function handleDragLeave(e){
+  e.currentTarget.classList.remove("drag-over");
+}
+function handleDrop(e, targetIdx){
+  e.preventDefault();
+  e.currentTarget.classList.remove("drag-over");
+  if(state.rankingLocked || dragSrcIndex===null || dragSrcIndex===targetIdx) return;
+  const arr = state.ranking;
+  const [moved] = arr.splice(dragSrcIndex,1);
+  arr.splice(targetIdx,0,moved);
+  dragSrcIndex = null;
+  render();
+}
+function handleDragEnd(e){
+  dragSrcIndex = null;
+  document.querySelectorAll(".rank-item").forEach(el=>el.classList.remove("dragging","drag-over"));
 }
 
 function moveItem(idx, dir){
@@ -329,6 +389,7 @@ function resetRanking(){
 }
 
 function drawCard(){
+  clearAutoDraw();
   if(state.deck.length===0) return;
   state.currentCard = state.deck.shift();
   state.peeked = false;
@@ -363,6 +424,7 @@ function playStrategy(role, strat){
     state.momentum = Math.min(state.maxMomentum, state.momentum + gain);
     state.result = "correct";
     state.resolved = true;
+    state.doublePlayUsedThisRound = false;
   } else {
     if(role.power==="doubleplay" && !state.doublePlayUsedThisRound){
       state.doublePlayUsedThisRound = true;
@@ -374,8 +436,8 @@ function playStrategy(role, strat){
     state.deck.push(state.currentCard);
     state.result = "incorrect";
     state.resolved = true;
+    state.doublePlayUsedThisRound = false;
   }
-  state.doublePlayUsedThisRound = false;
   checkEnd();
   render();
 }
@@ -407,21 +469,12 @@ function checkEnd(){
   }
 }
 
-function nextRound(){
-  state.currentCard = null;
-  state.peeked=false;
-  state.guess=null;
-  state.resolved=false;
-  state.result=null;
-  state.selectedRoleId=null;
-  render();
-}
-
 function restartGame(){
+  clearAutoDraw();
   state = {
     phase:"setup", playerCount:4, maxMomentum:8, momentum:8, deck:[], currentCard:null,
     peeked:false, guess:null, resolved:false, result:null, selectedRoleId:null,
-    commsUsed:false, engineerUsed:false, rounds:0, outcome:null,
+    commsUsed:false, engineerUsed:false, doublePlayUsedThisRound:false, rounds:0, outcome:null,
     ranking: ITEMS.map((it,i)=>i), rankingLocked:false,
   };
   render();
@@ -452,11 +505,11 @@ function gaugeSvg(){
   <div class="gauge-wrap">
     <div class="gauge">
       <svg viewBox="0 0 220 130">
-        <path d="M 10 110 A 100 100 0 0 1 210 110" fill="none" stroke="${danger?'#B5453A':'#4FA898'}" stroke-width="10" stroke-linecap="round" opacity="0.25"/>
-        <path d="M 10 110 A 100 100 0 0 1 210 110" fill="none" stroke="var(--brass)" stroke-width="2" stroke-dasharray="2 6"/>
+        <path d="M 10 110 A 100 100 0 0 1 210 110" fill="none" stroke="${danger?'#C4342A':'#00274C'}" stroke-width="10" stroke-linecap="round" opacity="0.15"/>
+        <path d="M 10 110 A 100 100 0 0 1 210 110" fill="none" stroke="#CFE0F0" stroke-width="2" stroke-dasharray="2 6"/>
         <g class="needle" style="transform:rotate(${angle}deg)">
-          <line x1="110" y1="110" x2="110" y2="25" stroke="${danger?'#e07868':'#4FA898'}" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="110" cy="110" r="8" fill="var(--brass-light)"/>
+          <line x1="110" y1="110" x2="110" y2="25" stroke="${danger?'#C4342A':'#FFCB05'}" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="110" cy="110" r="8" fill="#00274C"/>
         </g>
       </svg>
     </div>
@@ -513,10 +566,16 @@ function renderMissionPrep(){
     let diffHtml = "";
     if(state.rankingLocked){
       const diff = Math.abs((pos+1) - item.rank);
-      diffHtml = `<span class="rank-diff ${diff<=2?'good':diff>=6?'bad':''}">exp #${item.rank} (\u0394${diff})</span>`;
+      diffHtml = `<span class="rank-diff ${diff<=2?'good':diff>=6?'bad':''}">expert #${item.rank} (\u0394${diff})</span>`;
     }
     return `
-    <li class="rank-item">
+    <li class="rank-item" draggable="${state.rankingLocked?'false':'true'}"
+        ondragstart="handleDragStart(event, ${pos})"
+        ondragover="handleDragOver(event, ${pos})"
+        ondragleave="handleDragLeave(event)"
+        ondrop="handleDrop(event, ${pos})"
+        ondragend="handleDragEnd(event)">
+      <span class="drag-handle">\u2807\u2807</span>
       <span class="rank-badge">${pos+1}</span>
       <span class="rank-name">${item.name}</span>
       ${diffHtml}
@@ -531,8 +590,8 @@ function renderMissionPrep(){
   if(state.rankingLocked){
     const total = state.ranking.reduce((sum,itemIdx,pos)=> sum + Math.abs((pos+1)-ITEMS[itemIdx].rank), 0);
     scoreBlock = `
-      <div class="panel" style="margin-top:14px;">
-        <h3 style="color:var(--brass-light);font-size:20px;">Team Score: ${total} <span class="mono" style="font-size:12px;color:var(--cream-dim);">(lower is better \u2014 0 is a perfect match)</span></h3>
+      <div class="panel" style="margin-top:14px;background:var(--blue-pale);">
+        <h3 style="font-size:19px;">Team Score: ${total} <span style="font-size:12px;color:var(--text-muted);font-weight:600;">(lower is better \u2014 0 is a perfect match)</span></h3>
         <p>Discuss as a crew: did talking it through get you closer to the expert ranking than your gut instinct alone would have? That gap is what Module 5 calls <i>team synergy</i>.</p>
       </div>`;
   }
@@ -540,7 +599,7 @@ function renderMissionPrep(){
   return `
   <div class="panel">
     <h2>Mission Prep: Supply Ranking</h2>
-    <p>Before the crash, every crew trained for this. Talk it through together and drag this list into the order you believe matters most for survival \u2014 1 (most important) to 15 (least). Use the arrows to reorder.</p>
+    <p>Before the crash, every crew trained for this. Talk it through together and <b>drag items</b> into the order you believe matters most for survival \u2014 1 (most important) to 15 (least).</p>
     <ul class="rank-list">${rows}</ul>
     <div class="row" style="margin-top:14px;">
       ${!state.rankingLocked ? `<button onclick="lockRanking()">Lock In & Reveal Expert Ranking</button>` : `<button class="secondary" onclick="resetRanking()">Reset Ranking</button>`}
@@ -560,6 +619,8 @@ function renderGame(){
       <div class="panel center">
         <p class="card-deckcount">${state.deck.length} Roadblock${state.deck.length===1?'':'s'} remaining in the deck</p>
         <button onclick="drawCard()">Draw Next Roadblock</button>
+        <div class="autodraw-bar-track"><div class="autodraw-bar" id="autodrawBar"></div></div>
+        <div class="autodraw-note">Auto-drawing in 2 seconds if no one clicks\u2026</div>
       </div>`;
   } else {
     const c = state.currentCard;
@@ -572,7 +633,7 @@ function renderGame(){
           <button class="secondary" onclick="makeGuess('Technical')">Guess: Technical</button>
           <button class="secondary" onclick="makeGuess('Adaptive')">Guess: Adaptive</button>
         </div>
-        ${!state.medicalPeekUsedNote ? `<div class="row" style="justify-content:center;margin-top:8px;"><button class="secondary" onclick="peekCategory()">\u2695\uFE0F Medical Officer: Reveal Category</button></div>` : ""}
+        <div class="row" style="justify-content:center;margin-top:8px;"><button class="secondary" onclick="peekCategory()">\u2695\uFE0F Medical Officer: Reveal Category</button></div>
       `;
     } else {
       const wasRight = state.guess === c.cat;
@@ -619,8 +680,11 @@ function renderGame(){
           ${state.result==="correct" ? "Roadblock resolved. Momentum gained." : "Strategy mismatched. Momentum lost, and this Roadblock returns to the bottom of the deck."}
         </div>
         <div class="row" style="justify-content:center;margin-top:12px;">
-          <button onclick="nextRound()">Next Roadblock \u2192</button>
-        </div>`;
+          <button onclick="drawCard()">Draw Next Roadblock \u2192</button>
+        </div>
+        <div class="autodraw-bar-track"><div class="autodraw-bar" id="autodrawBar"></div></div>
+        <div class="autodraw-note">Auto-drawing in 2 seconds if no one clicks\u2026</div>
+      `;
     }
 
     cardBlock = `
@@ -693,6 +757,8 @@ function render(){
     ${stepper()}
     ${body}
   `;
+
+  maybeScheduleAutoDraw();
 }
 
 render();
