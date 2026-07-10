@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Operation Stranded — Innovation Roadblock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Staatliches&family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1420;
+    --bg-panel:#0F1D2C;
+    --cream:#EDE3CF;
+    --cream-dim:#D9CBA8;
+    --ink:#1B2430;
+    --brass:#C68A3E;
+    --brass-light:#E8B863;
+    --teal:#4FA898;
+    --rust:#B5453A;
+    --line: rgba(198,138,62,0.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--cream);font-family:'Special Elite',monospace;min-height:100%;}
+  body{background:
+      radial-gradient(circle at 20% 10%, rgba(79,168,152,0.06), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(198,138,62,0.08), transparent 45%),
+      var(--bg);
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px;}
+  h1,h2,h3{font-family:'Staatliches',sans-serif;letter-spacing:0.04em;margin:0;}
+  .stencil{font-family:'Staatliches',sans-serif;}
+  .mono{font-family:'Courier Prime',monospace;}
+
+  header.masthead{
+    text-align:center;border-bottom:2px solid var(--line);padding-bottom:18px;margin-bottom:22px;
+  }
+  header.masthead .tag{
+    font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:0.25em;color:var(--teal);
+    text-transform:uppercase;margin-bottom:6px;
+  }
+  header.masthead h1{font-size:44px;color:var(--brass-light);text-shadow:0 0 18px rgba(198,138,62,0.35);}
+  header.masthead .sub{font-size:13px;color:var(--cream-dim);margin-top:6px;}
+
+  .stepper{display:flex;justify-content:center;gap:6px;margin-bottom:26px;flex-wrap:wrap;}
+  .step{
+    font-family:'Courier Prime',monospace;font-size:11px;padding:6px 12px;border:1px solid var(--line);
+    border-radius:2px;color:var(--cream-dim);letter-spacing:0.08em;
+  }
+  .step.active{border-color:var(--teal);color:var(--teal);}
+  .step.done{border-color:var(--brass);color:var(--brass-light);}
+
+  .panel{
+    background:var(--bg-panel);border:1px solid var(--line);border-radius:4px;padding:24px;margin-bottom:18px;
+    box-shadow:inset 0 0 40px rgba(0,0,0,0.35);
+  }
+  .panel h2{font-size:26px;color:var(--brass-light);margin-bottom:10px;}
+  .panel p{line-height:1.6;color:var(--cream-dim);font-size:14.5px;}
+
+  button{
+    font-family:'Courier Prime',monospace;font-weight:700;background:var(--brass);color:var(--ink);
+    border:none;padding:11px 18px;border-radius:2px;cursor:pointer;letter-spacing:0.04em;font-size:13px;
+    transition:transform .08s ease, background .15s ease;
+  }
+  button:hover{background:var(--brass-light);}
+  button:active{transform:scale(0.97);}
+  button.secondary{background:transparent;border:1px solid var(--brass);color:var(--brass-light);}
+  button.secondary:hover{background:rgba(198,138,62,0.15);}
+  button.danger{background:var(--rust);color:var(--cream);}
+  button.danger:hover{background:#c95647;}
+  button.teal{background:var(--teal);color:var(--ink);}
+  button.teal:hover{background:#63c1af;}
+  button:disabled{opacity:0.35;cursor:not-allowed;}
+
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .center{text-align:center;}
+
+  /* Setup */
+  .count-select{display:flex;gap:10px;justify-content:center;margin:18px 0;}
+  .count-btn{width:56px;height:56px;border-radius:50%;font-size:20px;}
+  .count-btn.selected{background:var(--teal);}
+
+  /* Role cards */
+  .roles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
+  .role-card{
+    background:var(--cream);color:var(--ink);border-radius:4px;padding:16px;border:1px solid var(--brass);
+    position:relative;
+  }
+  .role-card h3{font-size:19px;color:var(--ink);margin-bottom:4px;}
+  .role-card .role-icon{font-size:22px;}
+  .role-card .label{font-family:'Courier Prime',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:#7a5b28;margin-top:10px;}
+  .role-card p{color:var(--ink);font-size:13px;line-height:1.5;margin:4px 0 0;}
+  .role-card .strategies{margin-top:10px;padding-top:8px;border-top:1px dashed #b8935a;}
+  .strat-tag{display:inline-block;font-family:'Courier Prime',monospace;font-size:10px;padding:2px 6px;border-radius:2px;margin:2px 4px 0 0;}
+  .strat-tag.technical{background:#264653;color:#a9dcd2;}
+  .strat-tag.adaptive{background:#5c3a21;color:#f0c88f;}
+
+  /* Ranking */
+  .rank-list{list-style:none;margin:0;padding:0;}
+  .rank-item{
+    display:flex;align-items:center;gap:12px;background:var(--cream);color:var(--ink);
+    border-radius:3px;padding:10px 14px;margin-bottom:6px;border:1px solid var(--brass);
+  }
+  .rank-badge{
+    font-family:'Staatliches',sans-serif;font-size:20px;color:var(--brass);width:28px;text-align:center;
+  }
+  .rank-name{flex:1;font-size:14px;}
+  .rank-arrows button{padding:4px 9px;font-size:12px;}
+  .rank-diff{font-family:'Courier Prime',monospace;font-size:11px;color:#7a5b28;min-width:60px;text-align:right;}
+  .rank-diff.good{color:#2f7a52;}
+  .rank-diff.bad{color:var(--rust);}
+
+  /* Gauge */
+  .gauge-wrap{display:flex;flex-direction:column;align-items:center;margin:8px 0 20px;}
+  .gauge{width:220px;height:130px;position:relative;}
+  .gauge svg{width:100%;height:100%;overflow:visible;}
+  .gauge .needle{transform-origin:110px 110px;transition:transform .5s cubic-bezier(.4,1.4,.6,1);}
+  .gauge-label{font-family:'Courier Prime',monospace;font-size:12px;letter-spacing:0.15em;color:var(--teal);margin-top:6px;text-transform:uppercase;}
+  .gauge-value{font-family:'Staatliches',sans-serif;font-size:30px;color:var(--brass-light);}
+
+  /* Roadblock card */
+  .card-deckcount{font-family:'Courier Prime',monospace;color:var(--cream-dim);font-size:12px;text-align:center;margin-bottom:12px;}
+  .punchcard{
+    background:var(--cream);color:var(--ink);border-radius:3px;padding:26px;position:relative;
+    border:1px solid var(--brass);margin-bottom:16px;
+  }
+  .punchcard::before{
+    content:'';position:absolute;top:10px;left:10px;right:10px;bottom:10px;
+    border:1px dashed #b8935a;pointer-events:none;
+  }
+  .punchcard .scenario{font-size:17px;line-height:1.5;text-align:center;padding:10px 6px;}
+  .category-result{
+    text-align:center;font-family:'Staatliches',sans-serif;font-size:22px;letter-spacing:0.05em;margin-top:8px;
+  }
+  .category-result.technical{color:#264653;}
+  .category-result.adaptive{color:#5c3a21;}
+
+  .feedback{
+    text-align:center;font-family:'Courier Prime',monospace;font-size:13px;padding:10px;border-radius:3px;margin-top:10px;
+  }
+  .feedback.correct{background:rgba(79,168,152,0.15);color:var(--teal);border:1px solid var(--teal);}
+  .feedback.incorrect{background:rgba(181,69,58,0.15);color:#e07868;border:1px solid var(--rust);}
+
+  .strategy-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .strategy-btn{
+    background:var(--cream);color:var(--ink);border:1px solid var(--brass);border-radius:3px;padding:9px 12px;
+    font-family:'Courier Prime',monospace;font-size:12px;cursor:pointer;text-align:left;
+  }
+  .strategy-btn:hover{background:var(--brass-light);}
+  .strategy-btn .tag{display:block;font-size:9px;text-transform:uppercase;letter-spacing:0.08em;margin-top:3px;color:#7a5b28;}
+
+  .powers{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);}
+  .powers .power-label{font-family:'Courier Prime',monospace;font-size:11px;color:var(--cream-dim);margin-bottom:6px;letter-spacing:0.05em;text-transform:uppercase;}
+
+  .debrief-q{
+    background:var(--cream);color:var(--ink);border-radius:3px;padding:16px 18px;margin-bottom:12px;border:1px solid var(--brass);
+    font-size:14px;line-height:1.5;
+  }
+  .debrief-q b{color:#5c3a21;}
+
+  .end-banner{text-align:center;padding:30px 10px;}
+  .end-banner h2{font-size:38px;}
+  .end-banner.win h2{color:var(--teal);}
+  .end-banner.lose h2{color:var(--rust);}
+
+  .hint{font-family:'Courier Prime',monospace;font-size:11.5px;color:var(--cream-dim);margin-top:6px;}
+  .divider{border:none;border-top:1px dashed var(--line);margin:18px 0;}
+  .flex-between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+  a.linklike{color:var(--teal);text-decoration:underline;cursor:pointer;background:none;border:none;font-family:'Courier Prime',monospace;font-size:12px;padding:0;}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+const ITEMS = [
+  {name:"Box of matches", rank:15},
+  {name:"Food concentrate", rank:4},
+  {name:"50 feet of nylon rope", rank:6},
+  {name:"Parachute silk", rank:8},
+  {name:"Portable heating unit", rank:13},
+  {name:"Two .45 caliber pistols", rank:11},
+  {name:"One case of dehydrated milk", rank:12},
+  {name:"Two 100 lb. tanks of oxygen", rank:1},
+  {name:"Stellar map", rank:3},
+  {name:"Self-inflating life raft", rank:9},
+  {name:"Magnetic compass", rank:14},
+  {name:"5 gallons of water", rank:2},
+  {name:"Signal flares", rank:10},
+  {name:"First aid kit (incl. injection needle)", rank:7},
+  {name:"Solar-powered FM receiver-transmitter", rank:5},
+];
+
+const ROADBLOCKS = [
+  {text:"The vacuum-tube radio keeps cutting out mid-transmission, losing contact with base.", cat:"Technical"},
+  {text:"The senior navigator refuses to trust the new route: \u201cWe've always gone the long way around.\u201d", cat:"Adaptive"},
+  {text:"Emergency rations were approved, but the storage timeline keeps slipping due to competing repairs.", cat:"Technical"},
+  {text:"The junior crew feel like no one asked them before reassigning shelter duties, and they've quietly disengaged.", cat:"Adaptive"},
+  {text:"The analog navigation instruments are confusing for crew members who never trained on them.", cat:"Adaptive"},
+  {text:"The crew member who was leading the shelter-building effort was injured and can no longer lead it.", cat:"Adaptive"},
+  {text:"Two separate power systems aren't syncing \u2014 data from the atmospheric sensors is silently dropping.", cat:"Technical"},
+  {text:"A few senior crew are quietly ignoring the new watch rotation because it threatens their usual authority.", cat:"Adaptive"},
+  {text:"A supply cache was located, but retrieving it is delayed by equipment red tape.", cat:"Technical"},
+  {text:"Some crew don't trust the new water-filtration process and are avoiding it.", cat:"Adaptive"},
+  {text:"The punch-card life-support computer has a fault that resets its settings randomly.", cat:"Technical"},
+  {text:"Two crew members both believe they're in charge of the shelter project, and it's stalling decisions.", cat:"Adaptive"},
+];
+
+const ROLES = [
+  {
+    id:"leader", icon:"\uD83E\uDDED", name:"The Expedition Leader",
+    motivation:"You have no formal power to force anyone to do anything \u2014 the crew follows you because they trust you, not because they have to.",
+    strength:"Once per round, if your first strategy fails, you may immediately try a second one on the same Roadblock.",
+    howTo:"Speak in calm, steady sentences even when others are frustrated. Name the tension out loud. Your job is to get the crew to see the pattern \u2014 not to fix everything yourself.",
+    power:"doubleplay",
+    strategies:[
+      {name:"Get on the Balcony", tag:"Adaptive"},
+      {name:"Name the Tension", tag:"Adaptive"},
+      {name:"Protect the Quiet Voice", tag:"Adaptive"},
+      {name:"Regulate the Pace", tag:"Adaptive"},
+    ]
+  },
+  {
+    id:"comms", icon:"\uD83D\uDCE1", name:"Comms & Mission Liaison",
+    motivation:"You're the crew's link back to mission oversight \u2014 rationing supplies, managing expectations, protecting what's left.",
+    strength:"Once per game: \u201cRequisition Resources\u201d \u2014 gain +2 Momentum instantly.",
+    howTo:"Speak with authority but ask questions before deciding. When you back a decision, say so publicly and mean it.",
+    power:"bonus2",
+    strategies:[
+      {name:"Requisition Resources", tag:"Technical"},
+      {name:"Model Public Support", tag:"Adaptive"},
+    ]
+  },
+  {
+    id:"medical", icon:"\u2695\uFE0F", name:"The Medical Officer",
+    motivation:"You deal with the actual physical and mental toll on the crew \u2014 what's survivable day-to-day, not what looks good in the log.",
+    strength:"Every round, you may reveal a Roadblock's true category for free, before the crew guesses.",
+    howTo:"Ground every comment in what's actually happening to this crew's bodies and morale. Translate concerns into plain terms.",
+    power:"peek",
+    strategies:[
+      {name:"Ground It in Crew Reality", tag:"Technical"},
+      {name:"Translate for the Crew", tag:"Adaptive"},
+    ]
+  },
+  {
+    id:"engineer", icon:"\u2699\uFE0F", name:"The Chief Engineer",
+    motivation:"You keep 1950s-era instruments running with no replacement parts. Machines aren't morale problems, and vice versa.",
+    strength:"Once per game: auto-resolve one Technical Roadblock instantly, no strategy needed.",
+    howTo:"Be precise \u2014 ask for specifics. Use evidence, not gut feeling, to make your case.",
+    power:"autoresolve",
+    strategies:[
+      {name:"Patch and Test", tag:"Technical"},
+      {name:"Show the Instrument Readings", tag:"Technical"},
+    ]
+  },
+  {
+    id:"settler", icon:"\uD83E\uDDD1\u200D\uD83D\uDE80", name:"Settler / Crew Representative",
+    motivation:"You represent the crew members with the least formal power \u2014 the ones easiest to overlook when things get desperate.",
+    strength:"Whenever your strategy resolves a Roadblock, gain +1 extra Momentum on top of the normal result.",
+    howTo:"Speak from lived experience, not command-structure language. Ask \u2018who isn't being heard right now?\u2019",
+    power:"equitybonus",
+    strategies:[
+      {name:"Center the Crew Member's Story", tag:"Adaptive"},
+      {name:"Flag Who's Being Left Out", tag:"Adaptive"},
+    ]
+  },
+];
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+let state = {
+  phase: "setup", // setup, roles, missionprep, game, end, debrief
+  playerCount: 4,
+  maxMomentum: 8,
+  momentum: 8,
+  deck: [],
+  currentCard: null,
+  peeked:false,
+  guess: null,
+  resolved:false,
+  result:null, // correct/incorrect
+  selectedRoleId:null,
+  commsUsed:false,
+  engineerUsed:false,
+  rounds:0,
+  outcome:null,
+  ranking: ITEMS.map((it,i)=>i),
+  rankingLocked:false,
+};
+
+function setPlayerCount(n){
+  state.playerCount = n;
+  state.maxMomentum = n===3?6:8;
+  state.momentum = state.maxMomentum;
+  render();
+}
+
+function goPhase(p){
+  if(p==="game" && state.deck.length===0 && state.phase!=="game"){
+    state.deck = shuffle(ROADBLOCKS);
+  }
+  state.phase = p;
+  render();
+}
+
+function moveItem(idx, dir){
+  if(state.rankingLocked) return;
+  const newIdx = idx+dir;
+  if(newIdx<0 || newIdx>=state.ranking.length) return;
+  [state.ranking[idx], state.ranking[newIdx]] = [state.ranking[newIdx], state.ranking[idx]];
+  render();
+}
+
+function lockRanking(){
+  state.rankingLocked = true;
+  render();
+}
+
+function resetRanking(){
+  state.ranking = ITEMS.map((it,i)=>i);
+  state.rankingLocked = false;
+  render();
+}
+
+function drawCard(){
+  if(state.deck.length===0) return;
+  state.currentCard = state.deck.shift();
+  state.peeked = false;
+  state.guess = null;
+  state.resolved = false;
+  state.result = null;
+  state.selectedRoleId = null;
+  state.rounds++;
+  render();
+}
+
+function peekCategory(){
+  state.peeked = true;
+  render();
+}
+
+function makeGuess(g){
+  state.guess = g;
+  render();
+}
+
+function selectRole(id){
+  state.selectedRoleId = id;
+  render();
+}
+
+function playStrategy(role, strat){
+  const correct = strat.tag === state.currentCard.cat;
+  if(correct){
+    let gain = 1;
+    if(role.power==="equitybonus") gain += 1;
+    state.momentum = Math.min(state.maxMomentum, state.momentum + gain);
+    state.result = "correct";
+    state.resolved = true;
+  } else {
+    if(role.power==="doubleplay" && !state.doublePlayUsedThisRound){
+      state.doublePlayUsedThisRound = true;
+      state.result = "retry";
+      render();
+      return;
+    }
+    state.momentum -= 1;
+    state.deck.push(state.currentCard);
+    state.result = "incorrect";
+    state.resolved = true;
+  }
+  state.doublePlayUsedThisRound = false;
+  checkEnd();
+  render();
+}
+
+function useComms(){
+  if(state.commsUsed) return;
+  state.commsUsed = true;
+  state.momentum = Math.min(state.maxMomentum, state.momentum + 2);
+  render();
+}
+
+function useEngineerAuto(){
+  if(state.engineerUsed || !state.currentCard || state.currentCard.cat !== "Technical") return;
+  state.engineerUsed = true;
+  state.momentum = Math.min(state.maxMomentum, state.momentum + 1);
+  state.result = "correct";
+  state.resolved = true;
+  checkEnd();
+  render();
+}
+
+function checkEnd(){
+  if(state.momentum<=0){
+    state.outcome = "lose";
+    state.phase = "end";
+  } else if(state.deck.length===0 && state.resolved){
+    state.outcome = "win";
+    state.phase = "end";
+  }
+}
+
+function nextRound(){
+  state.currentCard = null;
+  state.peeked=false;
+  state.guess=null;
+  state.resolved=false;
+  state.result=null;
+  state.selectedRoleId=null;
+  render();
+}
+
+function restartGame(){
+  state = {
+    phase:"setup", playerCount:4, maxMomentum:8, momentum:8, deck:[], currentCard:null,
+    peeked:false, guess:null, resolved:false, result:null, selectedRoleId:null,
+    commsUsed:false, engineerUsed:false, rounds:0, outcome:null,
+    ranking: ITEMS.map((it,i)=>i), rankingLocked:false,
+  };
+  render();
+}
+
+function stepper(){
+  const steps = [
+    {id:"setup", label:"1. Assemble Crew"},
+    {id:"roles", label:"2. Crew Roles"},
+    {id:"missionprep", label:"3. Mission Prep"},
+    {id:"game", label:"4. Roadblock Rounds"},
+    {id:"debrief", label:"5. Debrief"},
+  ];
+  const order = steps.map(s=>s.id);
+  const curIdx = state.phase==="end" ? order.indexOf("game") : order.indexOf(state.phase);
+  return `<div class="stepper">${steps.map((s,i)=>{
+    let cls = "step";
+    if(i===curIdx) cls+=" active"; else if(i<curIdx) cls+=" done";
+    return `<div class="${cls}">${s.label}</div>`;
+  }).join("")}</div>`;
+}
+
+function gaugeSvg(){
+  const pct = state.momentum / state.maxMomentum;
+  const angle = -90 + pct*180;
+  const danger = state.momentum <= Math.ceil(state.maxMomentum*0.25);
+  return `
+  <div class="gauge-wrap">
+    <div class="gauge">
+      <svg viewBox="0 0 220 130">
+        <path d="M 10 110 A 100 100 0 0 1 210 110" fill="none" stroke="${danger?'#B5453A':'#4FA898'}" stroke-width="10" stroke-linecap="round" opacity="0.25"/>
+        <path d="M 10 110 A 100 100 0 0 1 210 110" fill="none" stroke="var(--brass)" stroke-width="2" stroke-dasharray="2 6"/>
+        <g class="needle" style="transform:rotate(${angle}deg)">
+          <line x1="110" y1="110" x2="110" y2="25" stroke="${danger?'#e07868':'#4FA898'}" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="110" cy="110" r="8" fill="var(--brass-light)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="gauge-value">${state.momentum} / ${state.maxMomentum}</div>
+    <div class="gauge-label">Momentum</div>
+  </div>`;
+}
+
+function renderSetup(){
+  return `
+  <div class="panel center">
+    <h2>Assemble Your Crew</h2>
+    <p>Choose how many people are playing. Momentum starts fuller with more crew aboard.</p>
+    <div class="count-select">
+      ${[3,4,5].map(n=>`<button class="count-btn ${state.playerCount===n?'selected':''}" onclick="setPlayerCount(${n})">${n}</button>`).join("")}
+    </div>
+    <p class="hint">3 players: combine the Expedition Leader with any other role, or drop Settler/Crew Rep and split their strategies with the Medical Officer.</p>
+    <div class="row" style="justify-content:center;margin-top:16px;">
+      <button onclick="goPhase('roles')">Continue \u2192 Meet the Crew</button>
+    </div>
+  </div>`;
+}
+
+function renderRoles(){
+  return `
+  <div class="panel">
+    <h2>Crew Roles</h2>
+    <p>Read each role aloud before you begin \u2014 whoever plays a role should lean into how it's described here for the rest of the session.</p>
+    <div class="roles-grid">
+      ${ROLES.map(r=>`
+        <div class="role-card">
+          <h3><span class="role-icon">${r.icon}</span> ${r.name}</h3>
+          <p><b>Motivation:</b> ${r.motivation}</p>
+          <div class="label">Strength</div>
+          <p>${r.strength}</p>
+          <div class="label">How to play this role</div>
+          <p>${r.howTo}</p>
+          <div class="strategies">
+            ${r.strategies.map(s=>`<span class="strat-tag ${s.tag.toLowerCase()}">${s.name} \u2014 ${s.tag}</span>`).join(" ")}
+          </div>
+        </div>
+      `).join("")}
+    </div>
+    <div class="row" style="justify-content:center;margin-top:18px;">
+      <button class="secondary" onclick="goPhase('setup')">\u2190 Back</button>
+      <button onclick="goPhase('missionprep')">Continue \u2192 Mission Prep</button>
+    </div>
+  </div>`;
+}
+
+function renderMissionPrep(){
+  const rows = state.ranking.map((itemIdx, pos)=>{
+    const item = ITEMS[itemIdx];
+    let diffHtml = "";
+    if(state.rankingLocked){
+      const diff = Math.abs((pos+1) - item.rank);
+      diffHtml = `<span class="rank-diff ${diff<=2?'good':diff>=6?'bad':''}">exp #${item.rank} (\u0394${diff})</span>`;
+    }
+    return `
+    <li class="rank-item">
+      <span class="rank-badge">${pos+1}</span>
+      <span class="rank-name">${item.name}</span>
+      ${diffHtml}
+      <span class="rank-arrows">
+        <button ${state.rankingLocked?'disabled':''} onclick="moveItem(${pos},-1)">\u25B2</button>
+        <button ${state.rankingLocked?'disabled':''} onclick="moveItem(${pos},1)">\u25BC</button>
+      </span>
+    </li>`;
+  }).join("");
+
+  let scoreBlock = "";
+  if(state.rankingLocked){
+    const total = state.ranking.reduce((sum,itemIdx,pos)=> sum + Math.abs((pos+1)-ITEMS[itemIdx].rank), 0);
+    scoreBlock = `
+      <div class="panel" style="margin-top:14px;">
+        <h3 style="color:var(--brass-light);font-size:20px;">Team Score: ${total} <span class="mono" style="font-size:12px;color:var(--cream-dim);">(lower is better \u2014 0 is a perfect match)</span></h3>
+        <p>Discuss as a crew: did talking it through get you closer to the expert ranking than your gut instinct alone would have? That gap is what Module 5 calls <i>team synergy</i>.</p>
+      </div>`;
+  }
+
+  return `
+  <div class="panel">
+    <h2>Mission Prep: Supply Ranking</h2>
+    <p>Before the crash, every crew trained for this. Talk it through together and drag this list into the order you believe matters most for survival \u2014 1 (most important) to 15 (least). Use the arrows to reorder.</p>
+    <ul class="rank-list">${rows}</ul>
+    <div class="row" style="margin-top:14px;">
+      ${!state.rankingLocked ? `<button onclick="lockRanking()">Lock In & Reveal Expert Ranking</button>` : `<button class="secondary" onclick="resetRanking()">Reset Ranking</button>`}
+    </div>
+    ${scoreBlock}
+    <div class="row" style="justify-content:center;margin-top:18px;">
+      <button class="secondary" onclick="goPhase('roles')">\u2190 Back</button>
+      <button onclick="goPhase('game')">Continue \u2192 Begin Roadblock Rounds</button>
+    </div>
+  </div>`;
+}
+
+function renderGame(){
+  let cardBlock = "";
+  if(!state.currentCard){
+    cardBlock = `
+      <div class="panel center">
+        <p class="card-deckcount">${state.deck.length} Roadblock${state.deck.length===1?'':'s'} remaining in the deck</p>
+        <button onclick="drawCard()">Draw Next Roadblock</button>
+      </div>`;
+  } else {
+    const c = state.currentCard;
+    let guessBlock = "";
+    if(state.peeked){
+      guessBlock = `<div class="category-result ${c.cat.toLowerCase()}">Medical Officer reveals: ${c.cat}</div>`;
+    } else if(!state.guess){
+      guessBlock = `
+        <div class="row" style="justify-content:center;margin-top:14px;">
+          <button class="secondary" onclick="makeGuess('Technical')">Guess: Technical</button>
+          <button class="secondary" onclick="makeGuess('Adaptive')">Guess: Adaptive</button>
+        </div>
+        ${!state.medicalPeekUsedNote ? `<div class="row" style="justify-content:center;margin-top:8px;"><button class="secondary" onclick="peekCategory()">\u2695\uFE0F Medical Officer: Reveal Category</button></div>` : ""}
+      `;
+    } else {
+      const wasRight = state.guess === c.cat;
+      guessBlock = `
+        <div class="category-result ${c.cat.toLowerCase()}">Actual category: ${c.cat}</div>
+        <div class="feedback ${wasRight?'correct':'incorrect'}">Crew guessed ${state.guess} \u2014 ${wasRight?'correct!':'not quite \u2014 discuss why before responding.'}</div>
+      `;
+    }
+
+    let roleBlock = "";
+    if((state.guess || state.peeked) && !state.resolved){
+      if(!state.selectedRoleId){
+        roleBlock = `
+          <div style="margin-top:14px;">
+            <div class="powers"><div class="power-label">Who responds?</div>
+            <div class="row">
+              ${ROLES.map(r=>`<button class="secondary" onclick="selectRole('${r.id}')">${r.icon} ${r.name}</button>`).join("")}
+            </div></div>
+          </div>`;
+      } else {
+        const role = ROLES.find(r=>r.id===state.selectedRoleId);
+        roleBlock = `
+          <div style="margin-top:14px;">
+            <div class="powers"><div class="power-label">${role.name} plays a Strategy card:</div>
+            <div class="strategy-list">
+              ${role.strategies.map(s=>`
+                <button class="strategy-btn" onclick='playStrategy(${JSON.stringify(role).replace(/'/g,"&#39;")}, ${JSON.stringify(s).replace(/'/g,"&#39;")})'>
+                  ${s.name}<span class="tag">${s.tag}</span>
+                </button>`).join("")}
+            </div>
+            ${role.power==="autoresolve" && !state.engineerUsed && c.cat==="Technical" ? `<div class="row" style="margin-top:8px;"><button class="teal" onclick="useEngineerAuto()">\u2699\uFE0F Use Engineer's one-time Auto-Resolve</button></div>` : ""}
+            </div>
+          </div>`;
+      }
+    }
+
+    let resultBlock = "";
+    if(state.result==="retry"){
+      resultBlock = `<div class="feedback incorrect">Miss \u2014 but the Expedition Leader's Double Play means you get one more try this round.</div>
+        <div class="row" style="justify-content:center;margin-top:10px;"><button onclick="selectRole('leader')">Try Again as Expedition Leader</button></div>`;
+    } else if(state.resolved){
+      resultBlock = `
+        <div class="feedback ${state.result}">
+          ${state.result==="correct" ? "Roadblock resolved. Momentum gained." : "Strategy mismatched. Momentum lost, and this Roadblock returns to the bottom of the deck."}
+        </div>
+        <div class="row" style="justify-content:center;margin-top:12px;">
+          <button onclick="nextRound()">Next Roadblock \u2192</button>
+        </div>`;
+    }
+
+    cardBlock = `
+      <p class="card-deckcount">${state.deck.length} Roadblock${state.deck.length===1?'':'s'} remaining in the deck \u00b7 Round ${state.rounds}</p>
+      <div class="punchcard">
+        <div class="scenario">${c.text}</div>
+        ${guessBlock}
+      </div>
+      ${roleBlock}
+      ${resultBlock}
+    `;
+  }
+
+  return `
+  <div class="panel">
+    <h2>Roadblock Rounds</h2>
+    ${gaugeSvg()}
+    <div class="row" style="justify-content:center;margin-bottom:14px;">
+      ${!state.commsUsed ? `<button class="secondary" onclick="useComms()">\uD83D\uDCE1 Comms: Requisition Resources (+2, once per game)</button>` : ""}
+    </div>
+    ${cardBlock}
+    <div class="row" style="justify-content:center;margin-top:20px;">
+      <button class="secondary" onclick="goPhase('missionprep')">\u2190 Back to Mission Prep</button>
+    </div>
+  </div>`;
+}
+
+function renderEnd(){
+  const win = state.outcome==="win";
+  return `
+  <div class="panel end-banner ${win?'win':'lose'}">
+    <h2>${win ? "Crew Survives!" : "Mission Lost"}</h2>
+    <p>${win ? `Your crew cleared every Roadblock and reached the rendezvous point with ${state.momentum} Momentum to spare.` : `Momentum ran out after ${state.rounds} rounds. That's a real outcome worth reflecting on \u2014 a well-led failure still teaches the behaviors this exercise is after.`}</p>
+    <div class="row" style="justify-content:center;margin-top:16px;">
+      <button onclick="goPhase('debrief')">Continue \u2192 Debrief</button>
+    </div>
+  </div>`;
+}
+
+function renderDebrief(){
+  return `
+  <div class="panel">
+    <h2>The Debrief</h2>
+    <p>This is where the planet story ties back to healthcare. Take five minutes, alone or as a crew, to talk through \u2014 or film \u2014 your answers.</p>
+    <div class="debrief-q"><b>1.</b> Pick one Roadblock your crew faced. What's the real healthcare equivalent of that situation, in your own organization?</div>
+    <div class="debrief-q"><b>2.</b> Which Strategy card would Shackleton himself have played first, and why?</div>
+    <div class="debrief-q"><b>3.</b> What's one adaptive leadership move from this session you could actually use at work this month?</div>
+    <div class="row" style="justify-content:center;margin-top:18px;">
+      <button class="secondary" onclick="restartGame()">Restart Mission</button>
+    </div>
+  </div>`;
+}
+
+function render(){
+  const app = document.getElementById("app");
+  let body = "";
+  if(state.phase==="setup") body = renderSetup();
+  else if(state.phase==="roles") body = renderRoles();
+  else if(state.phase==="missionprep") body = renderMissionPrep();
+  else if(state.phase==="game") body = renderGame();
+  else if(state.phase==="end") body = renderEnd();
+  else if(state.phase==="debrief") body = renderDebrief();
+
+  app.innerHTML = `
+    <header class="masthead">
+      <div class="tag">Crew Survival Log \u00b7 Sol Designation Pending</div>
+      <h1>OPERATION STRANDED</h1>
+      <div class="sub">Innovation Roadblock \u2014 share this screen or project it in your call, and play together out loud.</div>
+    </header>
+    ${stepper()}
+    ${body}
+  `;
+}
+
+render();
+</script>
+</body>
+</html>
